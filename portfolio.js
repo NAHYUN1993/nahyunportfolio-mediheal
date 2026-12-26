@@ -1004,6 +1004,7 @@ function openSheet(id) {
         ${w.toolRoles ? `<section class="case-tool-section"><h3>도구별 역할</h3><dl class="case-tools">${w.toolRoles.map(t => `<div><dt>${esc(t.tool)}</dt><dd>${copyList(t.use)}</dd></div>`).join('')}</dl></section>` : w.tools.length ? `<section class="case-tool-section"><h3>사용 툴</h3><p class="ak-chips">${w.tools.map(t => `<span>${esc(t)}</span>`).join('')}</p></section>` : ''}
       </section>
     </div>`;
+  window.initFilmPlayers?.(panel);
   panel.querySelectorAll('video').forEach(video => video.addEventListener('play', () => {
     panel.querySelectorAll('video').forEach(other => { if (other !== video) other.pause(); });
   }));
@@ -1059,9 +1060,9 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => {
   if (!sheet.classList.contains('is-open')) return;
-  if (e.key === 'Escape') { closeSheet(); return; }
+  if (e.key === 'Escape' && !document.fullscreenElement && !document.webkitFullscreenElement) { closeSheet(); return; }
   if (e.key !== 'Tab') return;
-  const items = [...panel.querySelectorAll('button, a[href], video[controls], iframe, [tabindex="0"]')].filter(el => el.getClientRects().length);
+  const items = [...panel.querySelectorAll('button, a[href], input, video[controls], iframe, [tabindex="0"]')].filter(el => !el.disabled && el.getClientRects().length);
   const first = items[0], last = items[items.length - 1];
   if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }

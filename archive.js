@@ -937,7 +937,7 @@ const allProjects = () => projects.concat(dashboardProjects);
 function findProject(id) {
   if (String(id) === '900') return {
     id: 900, title: 'LEE NAHYUN · SHOWREEL', categoryLabel: '브랜드 영상 쇼릴',
-    orientation: 'horizontal', videoSrc: 'media/showreel.mp4', mobileSrc: 'media/showreel-mobile.mp4', poster: 'images/showreel.jpg'
+    orientation: 'horizontal', videoSrc: 'media/showreel.mp4?v=2', mobileSrc: 'media/showreel-mobile.mp4?v=2', poster: 'images/showreel.jpg?v=2'
   };
   return allProjects().find(p => String(p.id) === String(id));
 }
@@ -1405,7 +1405,7 @@ function briefParagraphs(text) {
 function detailBlock(p) {
   if (p.id === 900) return `
     <header class="modal-head"><h3>${esc(p.title)}</h3></header>
-    <div class="modal-media"><video controls autoplay muted playsinline poster="${p.poster}" src="${p.videoSrc}" aria-label="브랜드 영상 쇼릴, 19초 무음"></video></div>`;
+    <div class="modal-media"><video controls autoplay muted playsinline poster="${p.poster}" src="${p.videoSrc}" aria-label="브랜드 영상 쇼릴, 21초 무음"></video></div>`;
   const scenes = (p.scenes && p.scenes.length) ? `
     <section class="modal-block">
       <h4>주요 장면</h4>
@@ -1470,6 +1470,7 @@ function openModal(id) {
     <button id="modal-close" class="modal-close" aria-label="닫기">닫기</button>
     <div class="modal-body">${detailBlock(p)}</div>
   `;
+  window.initFilmPlayers?.(inner);
   const modal = byId('modal');
   modal.classList.toggle('is-reel',p.id===900);
   modal.setAttribute('aria-label',p.title);
@@ -1567,12 +1568,12 @@ function init() {
   byId('lightbox').addEventListener('click', closeLightbox);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Tab' && byId('modal').classList.contains('is-open')) {
-      const nodes = [...byId('modal').querySelectorAll('button, a[href], video[controls], iframe, [tabindex="0"]')];
+      const nodes = [...byId('modal').querySelectorAll('button, a[href], input, video[controls], iframe, [tabindex="0"]')].filter(el=>!el.disabled && el.getClientRects().length);
       const first = nodes[0], last = nodes[nodes.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
-    if (e.key !== 'Escape') return;
+    if (e.key !== 'Escape' || document.fullscreenElement || document.webkitFullscreenElement) return;
     if (byId('lightbox').classList.contains('is-open')) return closeLightbox();
     if (byId('modal').classList.contains('is-open')) return closeModal();
     if (document.body.classList.contains('menu-open')) return closeMenu();
