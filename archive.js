@@ -937,7 +937,7 @@ const allProjects = () => projects.concat(dashboardProjects);
 function findProject(id) {
   if (String(id) === '900') return {
     id: 900, title: 'LEE NAHYUN · SHOWREEL', categoryLabel: '브랜드 영상 쇼릴',
-    orientation: 'horizontal', videoSrc: 'media/showreel.mp4?v=2', mobileSrc: 'media/showreel-mobile.mp4?v=2', poster: 'images/showreel.jpg?v=2'
+    orientation: 'horizontal', videoSrc: 'media/showreel.mp4?v=3', mobileSrc: 'media/showreel-mobile.mp4?v=3', poster: 'images/showreel.jpg?v=3'
   };
   return allProjects().find(p => String(p.id) === String(id));
 }
@@ -1405,7 +1405,7 @@ function briefParagraphs(text) {
 function detailBlock(p) {
   if (p.id === 900) return `
     <header class="modal-head"><h3>${esc(p.title)}</h3></header>
-    <div class="modal-media"><video controls autoplay muted playsinline poster="${p.poster}" src="${p.videoSrc}" aria-label="브랜드 영상 쇼릴, 21초 무음"></video></div>`;
+    <div class="modal-media"><video controls autoplay muted playsinline poster="${p.poster}" src="${p.videoSrc}" aria-label="브랜드 영상 쇼릴, 18초 무음"></video></div>`;
   const scenes = (p.scenes && p.scenes.length) ? `
     <section class="modal-block">
       <h4>주요 장면</h4>

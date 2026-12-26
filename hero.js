@@ -2,7 +2,7 @@ window.PORTFOLIO_HERO={projectId:900};
 window.initPortfolioHero=({root,project,openShowreel})=>{
   const intro=document.querySelector('#about');
   root.className='showreel-banner';
-  root.innerHTML=`<video id="hero-video" class="showreel-background" poster="${project.poster}" loop muted playsinline preload="none" aria-label="이나현 브랜드 영상 쇼릴, 21초 무음">
+  root.innerHTML=`<video id="hero-video" class="showreel-background" poster="${project.poster}" loop muted playsinline preload="none" aria-label="이나현 브랜드 영상 쇼릴, 18초 무음">
     <source media="(max-width: 760px)" src="${project.mobileSrc}" type="video/mp4">
     <source src="${project.videoSrc}" type="video/mp4">
   </video>`;

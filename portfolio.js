@@ -670,19 +670,20 @@ const additions = [
     label:'네모난 패드의 모양에서 출발한 30초 광고',
     meta:'개인 공모전 출품작 · 30초 · 1920 × 1080 · 24fps',
     video:'media/mediheal.mp4', poster:'images/mediheal-11s.jpg', preview:'media/hero.mp4',
-    goal:'왜 패드는 네모일까? 둥근 물건이 남긴 작은 빈틈을 참지 못하는 주인공을 통해 패드 모양이 기억에 남도록 했습니다.',
+    goal:'작은 빈틈이 유난히 거슬렸던 경험을 떠올리게 해, 메디힐 패드가 왜 네모난지 직관적으로 전하고 싶었습니다.',
+    decisionTitle:'연출 의도',
     role:'이나현 100% · 기획, 연출, AI 이미지·영상 생성, 제품 합성, 자막 및 편집',
     decisions:[
-      '같은 모양의 빈틈 · 둥근 햄으로 덮이지 않는 식빵 귀퉁이와 로봇청소기가 놓친 방구석을 이어 붙였습니다.',
-      '표정의 변화 · 귀퉁이를 보며 눈살을 찌푸리던 주인공이 네모난 패드를 볼에 붙이고 미소 짓습니다.',
-      '손동작과 자막 · 패드를 붙이고 두드리고 닦는 순간마다 팩토·흡토·닦토를 한 단어씩 띄웠습니다.'
+      '왜 햄과 로봇청소기일까? · 햄만 보면 크기가 문제라고 생각하기 쉽습니다. 로봇청소기도 똑같이 모서리를 놓치면 ‘둘 다 둥글어서 그렇구나’ 하고 눈치채게 됩니다. 네모난 패드는 그때 처음 등장합니다.',
+      '그런데 얼굴도 둥글다 · 네모난 패드의 모서리가 볼에서 뜬다면 앞서 보여준 빈틈이 다시 생깁니다. 그래서 얇은 원단이 볼의 곡선을 따라 휘는 순간을 가장 가까이서 보여줬습니다.',
+      '미소가 대사가 되도록 · 마지막 미소가 ‘이제야 딱 맞네’라는 한마디로 읽히길 바랐습니다. 그래서 식빵 귀퉁이 하나도 그냥 넘기지 못할 만큼 까다로운 주인공을 만들었습니다.'
     ],
     outcome:'패드의 형태와 세 가지 사용법을 한 인물의 이야기로 연결한 30초 영상입니다. 생성 과정에서 뭉개진 제품명과 로고는 실제 제품 이미지를 합성해 바로잡았습니다.',
     flow:'모서리가 남는 일상 장면에서 출발해 네모난 패드가 볼에 닿는 순간으로 연결했습니다.',
     steps:['인물의 성격을 보여주는 두 장면','제품 패키지와 패드의 형태','세 가지 동작에 맞춘 편집'],
-    process:['식빵 위의 햄과 방구석을 도는 로봇청소기를 위에서 내려다보는 구도로 배치했습니다. 인물의 찌푸린 표정을 두 상황에 이어 붙여 성격을 보여줬습니다.',
-      '분홍색 공간과 초록색 이끼 위에 민트색 용기를 놓았습니다. 픽커가 들어 올린 패드의 모서리가 볼을 따라 휘어지는 모습을 가까이서 보여줬습니다. 왜곡된 패키지는 실제 제품 사진과 대조해 보정했습니다.',
-      '팩토는 두 볼에 붙인 채 멈추는 순간, 흡토는 손끝으로 두드리는 순간, 닦토는 턱선을 따라 패드를 내리는 순간에 맞춰 자막을 바꿨습니다.'],
+    process:['식빵은 주인공이 손에 든 채 정면에서, 로봇청소기는 위에서 보여줬습니다. 두 장면 모두 둥근 물건과 네모난 모서리 사이에 남는 공간이 한눈에 보이도록 구도를 맞췄습니다.',
+      '제품이 처음 등장할 때 민트색 용기에 시선이 모이도록 배경을 분홍색으로 정했습니다. 픽커가 들어 올린 패드의 모서리가 볼을 따라 휘어지는 모습을 가까이서 보여줬습니다. 왜곡된 패키지는 실제 제품 사진과 대조해 보정했습니다.',
+      '처음 보는 사람도 세 가지 사용법을 구분할 수 있도록 손동작에 맞춰 자막을 바꿨습니다. 붙이면 ‘팩토’, 두드리면 ‘흡토’, 닦으면 ‘닦토’만 남겨 손에서 시선이 멀어지지 않게 했습니다.'],
     processMedia:['00:02  둥근 햄과 식빵 귀퉁이','00:04  로봇청소기와 방 모서리','00:07  픽커에 들린 네모난 패드','00:16  턱선을 따라 움직이는 패드'].map((cap,i)=>({cap,src:'images/scene-'+i+'.jpg'})),
     toolRoles:[{tool:'Midjourney · Nano Banana',use:'인물과 공간 생성, 표정 조정'},{tool:'ComfyUI',use:'장면별 카메라 각도 조정'},{tool:'Kling',use:'인물의 표정과 패드의 움직임을 영상으로 제작'},{tool:'Premiere Pro',use:'장면 연결, 자막 타이밍 조정, 사운드 편집'}]
   },
@@ -889,7 +890,7 @@ function featurePlayer(w){
  if(w.id==='formats') return `<div class="ratio-panel"><div class="ratio-pick" role="group" aria-label="화면 비율 선택">${sizes.map(([key,title,ratio],idx)=>`<button type="button" aria-pressed="${idx===0}" data-ratio="${idx}">${title} <span>${ratio}</span></button>`).join('')}</div><div class="ratio-stage"><video src="media/dooh.mp4" poster="images/dooh.jpg" controls loop muted playsinline aria-label="옥외 전광판 시안"></video></div><p class="ratio-caption" aria-live="polite">${sizes[0][3]}</p></div>`;
  const mode=w.layout==='wide'?'wide':'tall';
  let html=`<div class="ak-sm ak-sm--${mode}"><video controls playsinline preload="metadata" poster="${w.poster}" src="${w.video}" aria-label="${w.title}"></video></div>`;
- if(w.id==='mediheal') html+=`<div class="time-pick" role="group" aria-label="장면부터 재생">${[[0,'빈틈'],[5.97,'픽커'],[10.42,'팩토'],[12.9,'흡토'],[15.4,'닦토'],[21.43,'미소']].map(([n,label])=>`<button type="button" data-time="${n}"><span>00:${String(Math.round(n)).padStart(2,'0')}</span>${label}</button>`).join('')}</div><button class="next-project" type="button" data-ak-work="formats">매체별 편집 시안 보기 ↗</button>`;
+ if(w.id==='mediheal') html+=`<button class="next-project" type="button" data-ak-work="formats">매체별 편집 시안 보기 ↗</button>`;
  if(w.id==='growing') html+=`<figure class="match"><figcaption>Blender 프리비즈와 완성본 비교</figcaption><video src="media/compare.mp4" poster="images/compare.jpg" controls loop muted playsinline preload="none" aria-label="Blender 프리비즈와 완성본 동시 재생"></video><div><span>Blender 프리비즈</span><span>AI 완성본</span></div></figure>`;
  return html;
 }
@@ -898,15 +899,13 @@ function startPlayer(el){
  el.play().catch(()=>{});
 }
 panel.addEventListener('click',e=>{
- const pick=e.target.closest('[data-ratio]'), mark=e.target.closest('[data-time]');
- if(!pick&&!mark)return;
+ const pick=e.target.closest('[data-ratio]');
+ if(!pick)return;
  const v=panel.querySelector('#case-result video');
- if(pick){
-   const [key,title,ratio,caption]=sizes[Number(pick.dataset.ratio)];
-   panel.querySelectorAll('[data-ratio]').forEach(b=>b.setAttribute('aria-pressed',String(pick===b)));
-   v.poster='images/'+key+'.jpg';v.src='media/'+key+'.mp4';v.setAttribute('aria-label',title+' 시안 '+ratio);
-   v.muted=true;v.dataset.ratioKey=key;panel.querySelector('.ratio-caption').textContent=caption;
- }else v.currentTime=Number(mark.dataset.time);
+ const [key,title,ratio,caption]=sizes[Number(pick.dataset.ratio)];
+ panel.querySelectorAll('[data-ratio]').forEach(b=>b.setAttribute('aria-pressed',String(pick===b)));
+ v.poster='images/'+key+'.jpg';v.src='media/'+key+'.mp4';v.setAttribute('aria-label',title+' 시안 '+ratio);
+ v.muted=true;v.dataset.ratioKey=key;panel.querySelector('.ratio-caption').textContent=caption;
  startPlayer(v);
 });
 
@@ -957,7 +956,7 @@ function featuredSummary(w) {
   const stats = w.results.length ? `<ul class="ak-res" aria-label="${esc(w.resultLabel || '게시 성과')}">${w.results.slice(0, 3).map(r => `<li><b>${esc(r.n)}</b><span>${esc(r.label)}</span></li>`).join('')}</ul>` : '';
   const cert = w.certificate ? `<figure class="case-certificate"><a href="${esc(w.certificate.src)}" target="_blank" rel="noopener" aria-label="이나현 우수상 상장 크게 보기"><img src="${esc(w.certificate.src)}" alt="이나현 · Google·LG U+ 유쓰 AI 쇼츠 페스티벌 우수상 상장" loading="lazy"></a><figcaption>${esc(w.certificate.caption)}<br>상장 크게 보기 ↗</figcaption></figure>` : '';
   return `<h3>제작 목적</h3>${copyList(w.goal)}
-    ${d.length ? `<section class="case-decisions"><h3>핵심 연출 판단</h3><ul>${d.map(t => { const [k, ...v] = t.split(' · '); return `<li><b>${esc(k)}</b>${copyList(v.join(' · '))}</li>`; }).join('')}</ul></section>` : ''}
+    ${d.length ? `<section class="case-decisions"><h3>${esc(w.decisionTitle || '핵심 연출 판단')}</h3><ul>${d.map(t => { const [k, ...v] = t.split(' · '); return `<li><b>${esc(k)}</b>${copyList(v.join(' · '))}</li>`; }).join('')}</ul></section>` : ''}
     ${w.role ? `<h3>담당 역할</h3>${copyList(w.role)}` : ''}
     <section class="case-evidence"><h3>결과와 근거</h3>${copyList(w.outcome)}${(ev.checks || []).map(t => copyList(t)).join('')}${stats}${w.metricNote ? `<p class="case-metric-note">${esc(w.metricNote)}</p>` : ''}${cert}${w.fix ? `<div class="case-research-link"><p class="case-research-title">AI 결과 수정</p><ol><li><b>문제</b>${copyList(w.fix.problem)}</li><li><b>수정</b>${copyList(w.fix.fix)}</li><li><b>결과</b>${copyList(w.fix.result)}</li></ol></div>` : ''}${ev.research ? `<div class="case-research-link"><p class="case-research-title">캐릭터 연구 적용</p><ol>${ev.research.map(r => `<li><b>${esc(r.label)}</b>${copyList(r.text)}</li>`).join('')}</ol></div>` : ''}</section>
     ${limits[w.id] ? `<section class="case-limits"><h3>남은 한계</h3>${copyList(limits[w.id])}</section>` : ''}`;
