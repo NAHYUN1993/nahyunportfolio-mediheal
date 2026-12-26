@@ -250,7 +250,7 @@ const projects = [
     categoryLabel: '공모전',
     title: '메디힐 더마 패드 2.0 공모전',
     desc: "1mm의 빈틈도 허락하지 않는 완벽주의자 관점의 브랜드 필름\n기존 뷰티 광고의 감성적 클리셰를 배제하고, 네모 패드의 얼굴 굴곡 밀착 장면과 3-Step 루틴을 중심으로 시각적 카타르시스 연출",
-    thumbnail: 'images/mediheal.jpg',
+    thumbnail: 'images/mediheal-11s.jpg',
     badge: 'contest',
     badgeLabel: '',
     tools: ['NotebookLM', 'Midjourney', 'Nano Banana', 'ComfyUI', 'Kling', 'Premiere Pro'],

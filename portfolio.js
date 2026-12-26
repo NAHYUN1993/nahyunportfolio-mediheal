@@ -669,7 +669,7 @@ const additions = [
     id:'mediheal', layout:'wide', title:'메디힐 더마 패드 2.0', tags:['메디힐','공모전 출품작','AI 브랜드 영상'],
     label:'네모난 패드의 모양에서 출발한 30초 광고',
     meta:'개인 공모전 출품작 · 30초 · 1920 × 1080 · 24fps',
-    video:'media/mediheal.mp4', poster:'images/mediheal.jpg', preview:'media/hero.mp4',
+    video:'media/mediheal.mp4', poster:'images/mediheal-11s.jpg', preview:'media/hero.mp4',
     goal:'왜 패드는 네모일까? 둥근 물건이 남긴 작은 빈틈을 참지 못하는 주인공을 통해 패드 모양이 기억에 남도록 했습니다.',
     role:'이나현 100% · 기획, 연출, AI 이미지·영상 생성, 제품 합성, 자막 및 편집',
     decisions:[
@@ -751,8 +751,8 @@ const additions = [
   },
   {
     id:'bubble-mix', layout:'tall', title:'버블 믹스 레시피', tags:['닥터조','인스타그램 릴스'],
-    meta:'닥터조 공식 인스타그램 · 세로형 릴스', label:'식물에 맞춰 두 가지 버블을 조합하는 릴스',
-    thumb:'images/bubble-mix.jpg', instagram:'https://www.instagram.com/reel/DgwGIu4q6_u/',
+    meta:'닥터조 · 세로형 릴스 · 11.2초 · 무음', label:'식물에 맞춰 두 가지 버블을 조합하는 릴스',
+    video:'media/bubble-mix.mp4', poster:'images/bubble-mix.jpg',
     goal:'식물의 상태에 따라 두 가지 버블을 함께 녹여 쓰는 방법을 색으로 보여줍니다.',
     decisions:['정제와 기포 · 작은 꽃과 이끼 위에 서로 다른 색의 정제를 띄우고, 표면에서 올라오는 기포를 가까이 보여줍니다.',
       '색의 조합 · 두 가지 색의 물방울이 맞닿는 순간을 크게 잡았습니다.'],
@@ -863,8 +863,13 @@ function watchCardVideos() {
     const v = button.querySelector('video');
     if (!v) return;
     button.addEventListener('pointerenter', () => { if (matchMedia('(hover: hover)').matches) v.play().catch(() => {}); });
-    button.addEventListener('pointerleave', () => v.pause());
-    button.addEventListener('blur', () => v.pause());
+    const restorePoster = () => {
+      if (v.paused && !v.currentTime) return;
+      v.pause();
+      v.load();
+    };
+    button.addEventListener('pointerleave', restorePoster);
+    button.addEventListener('blur', restorePoster);
   });
 }
 
@@ -880,10 +885,6 @@ const sizes = [
 ];
 const gardenCaptions=['정원 입구 · PC','세 송이 선택','완성된 꽃다발','운세 카드 앞면'];
 function featurePlayer(w){
- if(w.instagram) return `<div class="reel-post">
-    <a href="${w.instagram}" target="_blank" rel="noopener noreferrer">인스타그램에서 릴스 보기 ↗</a>
-    <iframe src="${w.instagram}embed/" title="닥터조 버블 믹스 레시피 릴스" allowfullscreen allow="autoplay; fullscreen; picture-in-picture"></iframe>
-  </div>`;
  if(w.id==='garden') return '<div class="garden-frames">'+gardenCaptions.map((c,i)=>`<figure><a href="images/garden-${i}.jpg" target="_blank" rel="noopener" aria-label="${c} 크게 보기"><img src="images/garden-${i}.jpg" alt="닥터조의 이상한 행운 정원 · ${c}"></a><figcaption>${c} ↗</figcaption></figure>`).join('')+'</div>';
  if(w.id==='formats') return `<div class="ratio-panel"><div class="ratio-pick" role="group" aria-label="화면 비율 선택">${sizes.map(([key,title,ratio],idx)=>`<button type="button" aria-pressed="${idx===0}" data-ratio="${idx}">${title} <span>${ratio}</span></button>`).join('')}</div><div class="ratio-stage"><video src="media/dooh.mp4" poster="images/dooh.jpg" controls loop muted playsinline aria-label="옥외 전광판 시안"></video></div><p class="ratio-caption" aria-live="polite">${sizes[0][3]}</p></div>`;
  const mode=w.layout==='wide'?'wide':'tall';
@@ -1035,15 +1036,6 @@ function selectCaseTab(key, focus = false) {
   });
   panel.querySelectorAll('[role="tabpanel"]').forEach(p => p.hidden = p.id !== `case-${key}`);
   panel.querySelectorAll('video').forEach(v => v.pause());
-  const embedded = panel.querySelector('.reel-post iframe');
-  if (embedded) {
-    if (key === 'process' && embedded.hasAttribute('src')) {
-      embedded.dataset.src = embedded.src;
-      embedded.removeAttribute('src');
-    } else if (key === 'result' && !embedded.hasAttribute('src')) {
-      embedded.src = embedded.dataset.src;
-    }
-  }
   panel.querySelector('.case-content').scrollTop = 0;
 }
 panel.addEventListener('click', e => {
