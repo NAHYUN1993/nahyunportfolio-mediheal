@@ -5,6 +5,12 @@
 
 /* ── Project Data ── */
 const projects = [
+  {id:310, caseId:'howto', title:'블루밍버블 사용법', categoryLabel:'실사 촬영', orientation:'vertical',
+    desc:'정제 한 알을 두 병에 나눠 희석하는 과정', thumbnail:'images/howto.jpg', videoSrc:'media/howto.mp4'},
+  {id:311, caseId:'onetake', title:'프리비즈 기반 AI 퍼포먼스', categoryLabel:'AI 퍼포먼스', orientation:'horizontal',
+    desc:'카메라 동선과 안무를 맞춘 6초 원테이크', thumbnail:'https://nahyun1993.github.io/nahyunportfolio/images/posters/onetake.jpg', videoSrc:'https://nahyun1993.github.io/nahyunportfolio/videos/onetake.mp4'},
+  {id:312, caseId:'out-of-frame', title:'OUT OF FRAME', categoryLabel:'콘셉트 트레일러', orientation:'horizontal',
+    desc:'수영장과 코트, 작업실을 오가는 한 인물의 이야기', thumbnail:'https://nahyun1993.github.io/nahyunportfolio/images/out-of-frame/poster.jpg', videoSrc:'https://nahyun1993.github.io/nahyunportfolio/videos/out-of-frame.mp4'},
 {
   id: 309, type: 'video', category: 'commercial', categoryLabel: 'AI 영상 · SNS 캐러셀',
   title: '퓨어솔루션 — 이어지는 초록의 일상',
@@ -854,7 +860,7 @@ const AWARDS = { 301: 'LG유플러스 유쓰 AI 쇼츠 페스티벌 우수상', 
 const previewOf = p => p.videoSrc || (PREVIEW[p.id] ? `https://nahyun1993.github.io/nahyunportfolio/videos/preview/${PREVIEW[p.id]}.mp4` : '');
 
 /* 대표 작업(aekyung.js)에 이미 나온 작품은 전체 작업 목록에서 뺀다 */
-const ARCHIVE_EXCLUDE = [301, 309, 206];
+const ARCHIVE_EXCLUDE = [301, 304, 308, 309, 206];
 
 // 실사 작업은 데이터와 원본을 보존하고 화면 목록에서만 숨긴다.
 const isVisibleProject = p => p && p.category !== 'liveaction';
@@ -862,7 +868,7 @@ const isVisibleProject = p => p && p.category !== 'liveaction';
 const FEATURED_IDS = [301, 207, 305];
 
 /* 전체 보기 순서 */
-const WORK_ORDER = [7,
+const WORK_ORDER = [7, 310, 311, 312,
   301,  // LG유플러스 유쓰 우수상
   3,    // ComfyUI 제품 합성·다각도 생성
   304,  // 버그올킬
@@ -888,11 +894,12 @@ const WORK_FILTERS = [
   { key: 'ad',       label: '제품 광고' },
   { key: 'guide',    label: '가이드·리뷰' },
   { key: 'contest',  label: '공모전' },
-  { key: 'film',     label: '단편 영화' }
+  { key: 'film',     label: '단편·트레일러' }
 ];
 
 /* 전체 작업 영상 분류 (AI/실사 대신 콘텐츠 유형으로 나눈다) */
 const WORK_KIND = {
+  310: 'guide', 311: 'film', 312: 'film',
   304: 'ad', 308: 'ad', 305: 'ad', 306: 'ad', 307: 'ad', 302: 'ad', 303: 'ad', 3: 'ad',
   202: 'guide', 203: 'guide', 206: 'guide',
   201: 'ad', 204: 'ad',
@@ -929,8 +936,8 @@ const allProjects = () => projects.concat(dashboardProjects);
 
 function findProject(id) {
   if (String(id) === '900') return {
-    id: 900, title: 'LEE NAHYUN · SHOWREEL', categoryLabel: 'AI 영상 쇼릴',
-    orientation: 'horizontal', videoSrc: 'https://nahyun1993.github.io/nahyunportfolio/videos/showreel-v2.mp4?v=4', poster: 'https://nahyun1993.github.io/nahyunportfolio/images/posters/showreel-v2.jpg'
+    id: 900, title: 'LEE NAHYUN · SHOWREEL', categoryLabel: '브랜드 영상 쇼릴',
+    orientation: 'horizontal', videoSrc: 'media/showreel.mp4', mobileSrc: 'media/showreel-mobile.mp4', poster: 'images/showreel.jpg'
   };
   return allProjects().find(p => String(p.id) === String(id));
 }
@@ -1136,20 +1143,29 @@ function videoCards(list) {
 }
 function pureGallery(p) {
   return `<section class="pure-gallery" aria-label="퓨어솔루션 실제 게시 캐러셀">
-    <p class="pure-gallery-label">SNS CAROUSEL <span>실제 게시 이미지 · 4:5</span></p>
     <div class="pure-gallery-track" tabindex="0" role="region" aria-label="캐러셀 이미지. 좌우 방향키 또는 스와이프로 넘기기">
-      ${p.carousel.map((src, i) => `<img src="${src}" width="1080" height="1350" alt="퓨어솔루션 캐러셀 ${i + 1} / 4" loading="${i ? 'lazy' : 'eager'}">`).join('')}
+      ${p.carousel.map((src, i) => `<a href="${src}" target="_blank" rel="noopener" aria-label="퓨어솔루션 캐러셀 ${i + 1}장 크게 보기"><img src="${src}" width="1080" height="1350" alt="퓨어솔루션 캐러셀 ${i + 1} / 4"></a>`).join('')}
     </div>
     <div class="pure-gallery-controls"><button type="button" data-gallery-prev aria-label="이전 캐러셀 이미지">←</button><span aria-live="polite">01 / 04</span><button type="button" data-gallery-next aria-label="다음 캐러셀 이미지">→</button></div>
   </section>`;
 }
 function wirePureGallery(root) {
   const gallery = root.querySelector('.pure-gallery'); if (!gallery) return;
-  const track = gallery.querySelector('.pure-gallery-track'), images = [...track.querySelectorAll('img')];
+  const track = gallery.querySelector('.pure-gallery-track'), images = [...track.querySelectorAll('a')];
   const prev = gallery.querySelector('[data-gallery-prev]'), next = gallery.querySelector('[data-gallery-next]');
   const index = () => images.reduce((best, img, i) => Math.abs(img.offsetLeft - track.scrollLeft) < Math.abs(images[best].offsetLeft - track.scrollLeft) ? i : best, 0);
-  const move = delta => { const img = images[Math.max(0, Math.min(3, index() + delta))]; track.scrollTo({left: img.offsetLeft, behavior: reduceMotion ? 'instant' : 'smooth'}); };
-  const update = () => { const n = index(); gallery.querySelector('.pure-gallery-controls span').textContent = `0${n + 1} / 04`; prev.disabled = n === 0; next.disabled = n === 3; };
+  const move = delta => {
+    const img = images[Math.max(0, Math.min(images.length - 1, index() + delta))];
+    if (track.contains(document.activeElement)) img.focus({preventScroll:true});
+    track.scrollTo({left: img.offsetLeft, behavior: reduceMotion ? 'instant' : 'smooth'});
+  };
+  const update = () => {
+    const n = index();
+    images.forEach((el,i) => { el.tabIndex = n === i ? 0 : -1; });
+    gallery.querySelector('.pure-gallery-controls span').textContent = `0${n + 1} / 0${images.length}`;
+    prev.disabled = n === 0;
+    next.disabled = n === images.length - 1;
+  };
   prev.addEventListener('click', () => move(-1)); next.addEventListener('click', () => move(1));
   track.addEventListener('scroll', update, {passive:true});
   track.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); move(e.key === 'ArrowRight' ? 1 : -1); } });
@@ -1387,6 +1403,9 @@ function briefParagraphs(text) {
 }
 
 function detailBlock(p) {
+  if (p.id === 900) return `
+    <header class="modal-head"><h3>${esc(p.title)}</h3></header>
+    <div class="modal-media"><video controls autoplay muted playsinline poster="${p.poster}" src="${p.videoSrc}" aria-label="브랜드 영상 쇼릴, 19초 무음"></video></div>`;
   const scenes = (p.scenes && p.scenes.length) ? `
     <section class="modal-block">
       <h4>주요 장면</h4>
@@ -1443,6 +1462,7 @@ function openModal(id) {
   if (+id===405 || +id===7) return window.openFeaturedCase(+id===405?'garden':'mediheal');
   const p = findProject(id);
   if (!p) return;
+  if (p.caseId) return window.openFeaturedCase(p.caseId);
   lastFocused = document.activeElement;
   byId('hero-video')?.pause();
   const inner = byId('modal-inner');
@@ -1451,6 +1471,9 @@ function openModal(id) {
     <div class="modal-body">${detailBlock(p)}</div>
   `;
   const modal = byId('modal');
+  modal.classList.toggle('is-reel',p.id===900);
+  modal.setAttribute('aria-label',p.title);
+  document.querySelectorAll('body > header, body > main, #stack').forEach(el => {el.inert = true;});
   modal.classList.add('is-open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('no-scroll');
@@ -1502,6 +1525,7 @@ function closeModal() {
   modal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('no-scroll');
   byId('modal-inner').innerHTML = '';
+  document.querySelectorAll('body > header, body > main, #stack').forEach(el => {el.inert = false;});
   if (lastFocused) lastFocused.focus();
   document.dispatchEvent(new Event('reel-resume'));
 }

@@ -436,9 +436,9 @@ const works = [
     role: '캐러셀 기획 · 이미지 생성 · 파노라마 구성 · 인물·오브제 배치 · 광고 집행',
     outcome: '4장의 연결된 비주얼로 제품을 소개하고 외부링크 클릭 422건 기록',
     line: '식집사의 하루를 따라 넘기며 제품 사용 장면을 만나는 파노라마 캐러셀',
-    video: 'https://nahyun1993.github.io/nahyunportfolio/videos/pure-solution.mp4',
-    poster: 'https://nahyun1993.github.io/nahyunportfolio/images/posters/pure-solution.jpg',
-    slides: [1, 2, 3, 4].map(n => `https://nahyun1993.github.io/nahyunportfolio/images/pure-solution/slide-${n}.webp`),
+    video: 'media/pure-solution.mp4',
+    poster: 'images/pure-solution.jpg',
+    slides: [1, 2, 3, 4].map(n => `images/pure-solution/slide-${n}.webp`),
     goal: "퓨어솔루션을 식집사의 일상 속 관리 루틴으로 소개\n단일 제품 광고보다 식물과 보내는 하루를 순서대로 보여주는 캐러셀 선택\n식물 관찰·돌봄에서 제품 사용으로 연결해 생활 속 쓰임의 자연스러운 발견 유도",
     process: [
       "첫 장 · 식물과 함께하는 공간·인물로 식집사의 일상 소개\n다음 장 · 물주기·식물 돌봄 행동으로 연결",
@@ -495,8 +495,8 @@ const works = [
     line: '젤리 질감의 벌레 캐릭터 세계관과 스프레이 사용 장면을 연결한 살충제 광고',
     role: '광고 기획 · 캐릭터 이미지 생성 · 영상화 · 편집 · 광고 집행',
     outcome: '젤리 캐릭터 세계관 안에서 제품의 작용과 패키지를 보여주는 세로 숏폼 광고 완성',
-    video: 'https://nahyun1993.github.io/nahyunportfolio/videos/bug-all-kill.mp4',
-    poster: 'https://nahyun1993.github.io/nahyunportfolio/images/posters/bug-all-kill.jpg',
+    video: 'media/bug-all-kill.mp4',
+    poster: 'images/bug-all-kill.jpg',
     goal: "살충제 광고의 벌레를 반투명 젤리 캐릭터로 전환\n벌레에 대한 거부감 완화·시청 지속 유도 목표",
     process: [
       "Nano Banana로 반투명 젤리 질감의 벌레·버섯·꽃 배경 제작\n작은 눈·둥근 형태·밝은 색으로 해충을 귀여운 캐릭터로 전환\n캐릭터와 주변 식물을 같은 재질의 세계로 구성",
@@ -667,7 +667,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 const additions = [
   {
     id:'mediheal', layout:'wide', title:'메디힐 더마 패드 2.0', tags:['메디힐','공모전 출품작','AI 브랜드 영상'],
-    label:'공모전 출품작 · 기획부터 합성, 편집까지 단독 제작',
+    label:'네모난 패드의 모양에서 출발한 30초 광고',
     meta:'개인 공모전 출품작 · 30초 · 1920 × 1080 · 24fps',
     video:'media/mediheal.mp4', poster:'images/mediheal.jpg', preview:'media/hero.mp4',
     goal:'왜 패드는 네모일까? 둥근 물건이 남긴 작은 빈틈을 참지 못하는 주인공을 통해 패드 모양이 기억에 남도록 했습니다.',
@@ -705,9 +705,9 @@ const additions = [
     tools:['FFmpeg','AI 코딩 도구']
   },
   {
-    id:'garden',layout:'wide',title:'닥터조의 이상한 행운 정원',tags:['닥터조','인터랙티브 웹 캠페인'],
-    meta:'2027 신년 캠페인 · 반응형 웹 · 한국어 및 영어',label:'신년 웹 캠페인 · 비주얼 기획, AI 이미지 제작, 웹 구현',
-    thumb:'images/garden-0.jpg',
+    id:'garden',layout:'tall',title:'닥터조의 이상한 행운 정원',tags:['닥터조','인터랙티브 웹 캠페인'],
+    meta:'2027 신년 캠페인 · 반응형 웹 · 한국어 및 영어',label:'꽃 세 송이로 새해 운세를 보는 웹 캠페인',
+    thumb:'images/garden-mobile.jpg',
     goal:'마음에 드는 꽃 세 송이를 고르면 나만의 꽃다발과 운세 카드가 만들어집니다. 꽃을 고르고 선물하는 경험을 통해 식물영양제 브랜드 닥터조를 만나도록 기획했습니다.',
     role:'참여 방식과 화면 구성 기획 · 캐릭터와 정원의 비주얼 디렉팅 · AI 이미지 시안 제작 및 선별 · AI 코딩 도구를 활용한 구현과 검수',
     decisions:['결과를 숨긴 꽃 선택 · 운세를 미리 보여주지 않고 꽃의 색과 모양만 보고 고르게 했습니다. 세 송이를 다 고르면 포장 버튼이 열립니다.',
@@ -720,6 +720,47 @@ const additions = [
       '선택한 꽃의 테마로 포장지를, 키워드로 운세 카드를 결정하도록 구현했습니다. 꽃마다 크기와 위치를 조정해 한 다발로 합성했습니다.',
       '카드 이미지에 제목과 연도를 넣을 자리를 남기고 문구를 따로 조판했습니다. 모바일과 PC에서 한국어와 영어로 각각 선택한 꽃과 결과가 저장되는지 확인했습니다.'],
     toolRoles:[{tool:'생성형 AI',use:'신년 이벤트 아이디어 탐색, 꽃과 포장지, 카드 이미지 시안 생성'},{tool:'AI 코딩 도구 · JavaScript · Canvas',use:'꽃 선택과 조합별 결과 결정, 꽃다발 합성과 이미지 저장 구현'}]
+  },
+  {
+    id:'bubble-tree', layout:'tall', title:'버블 크리스마스트리', tags:['닥터조','시즌 캠페인'],
+    meta:'닥터조 · 크리스마스 숏폼 · 9.7초', label:'두 가지 색의 발포 정제로 쌓은 트리',
+    video:'media/bubble-tree.mp4', poster:'images/bubble-tree.jpg',
+    goal:'그로잉버블과 블루밍버블의 초록색과 분홍색을 크리스마스트리의 두 가지 색으로 사용했습니다.',
+    decisions:['제품의 색 · 뚜껑이 열리면서 두 용기에서 나온 정제가 서로 엇갈려 떨어집니다.',
+      '크기의 변화 · 화면을 가득 채웠던 정제 사이에 솔잎과 장식이 끼어들고, 카메라가 멀어지면 트리 전체가 보입니다.'],
+    outcome:'처음에 보여준 두 제품의 색과 모양을 마지막 트리까지 이어갔습니다.',
+    flow:'정제가 쌓이는 순서에 맞춰 장면을 연결했습니다.',
+    steps:['두 용기에서 나온 정제','나뭇가지와 눈','트리의 전체 모습'],
+    process:['붉은 배경 위에 두 용기를 나란히 띄우고, 정제가 앞으로 튀어나올 때 화면을 가까이 당겼습니다.',
+      '눈 위에 떨어진 정제 사이로 솔잎과 빨간 열매가 보이도록 구성했습니다.',
+      '표면에 내려앉은 눈을 가까이 보여준 뒤, 꼭대기의 별까지 한눈에 들어오는 장면으로 마무리했습니다.']
+  },
+  {
+    id:'k-cote', layout:'tall', title:'케이코트', tags:['닥터조','제품 광고'],
+    meta:'닥터조 · 세로형 제품 영상 · 13.4초', label:'알갱이 한 알에서 펼쳐지는 고사리 잎',
+    video:'media/k-cote.mp4', poster:'images/k-cote.jpg',
+    goal:'용기 안의 작은 알갱이 하나를 따라가며 케이코트와 식물이 한 화면에서 만나도록 구성했습니다.',
+    decisions:['초점 이동 · 뚜껑이 열리면 수많은 알갱이 중 하나가 화면을 채웁니다.',
+      '움직임의 방향 · 알갱이가 이끼 위로 떨어진 자리에서 고사리 잎이 위로 펼쳐집니다.'],
+    outcome:'초록색 배경과 흰 알갱이의 대비를 제품 라벨과 마지막 정원 장면에 반복했습니다.',
+    flow:'패키지에서 알갱이로 시선을 옮긴 뒤, 고사리와 패키지가 함께 보이는 장면으로 돌아옵니다.',
+    steps:['라벨에서 용기 전체로','알갱이 한 알','이끼 위의 패키지'],
+    process:['라벨의 글자부터 시작해 화면을 넓히면서 용기 전체를 보여줬습니다.',
+      '뚜껑이 열리고 떠오르는 알갱이 사이로 다가가 한 알의 표면에 초점을 맞췄습니다.',
+      '이끼에 내려앉은 흰 알갱이 사이로 잎이 자라는 장면을 제품과 고사리가 함께 보이는 구도로 연결했습니다.']
+  },
+  {
+    id:'bubble-mix', layout:'tall', title:'버블 믹스 레시피', tags:['닥터조','인스타그램 릴스'],
+    meta:'닥터조 공식 인스타그램 · 세로형 릴스', label:'식물에 맞춰 두 가지 버블을 조합하는 릴스',
+    thumb:'images/bubble-mix.jpg', instagram:'https://www.instagram.com/reel/DgwGIu4q6_u/',
+    goal:'식물의 상태에 따라 두 가지 버블을 함께 녹여 쓰는 방법을 색으로 보여줍니다.',
+    decisions:['정제와 기포 · 작은 꽃과 이끼 위에 서로 다른 색의 정제를 띄우고, 표면에서 올라오는 기포를 가까이 보여줍니다.',
+      '색의 조합 · 두 가지 색의 물방울이 맞닿는 순간을 크게 잡았습니다.'],
+    outcome:'닥터조 공식 인스타그램에 뉴트리와 그로잉, 뉴트리와 블루밍 두 가지 조합을 소개했습니다.',
+    flow:'서로 다른 정제가 물에 녹아 만나는 모습을 색과 질감의 변화로 표현했습니다.',
+    steps:['정제의 질감','두 가지 색의 만남'],
+    process:['정제 표면의 거친 입자와 투명한 기포가 구분되도록 가까운 구도를 사용했습니다.',
+      '화면을 가득 채운 두 물방울의 경계에서 색이 만나는 모습을 보여줬습니다.']
   },
   {
     id:'growing',layout:'tall',title:'그로잉버블',tags:['닥터조','AI 제품 광고'],
@@ -758,7 +799,7 @@ for(const w of additions) {
   stepTitles[w.id]=w.steps;
 }
 const youth=works.find(w=>w.id==='lg-youth');
-Object.assign(youth,{video:'media/youth.mp4',poster:'images/youth.jpg',role:'이나현 100% · 기획, AI 인물 이미지 생성, 셀피 시점 연출, 영상 제작 및 편집',goal:'커피 향을 좋아하지만 커피를 마시지 못하는 사람. 서로 맞지 않는 취향과 서툰 모습까지 나답다고 느끼는 순간을 셀피로 담았습니다.'});
+Object.assign(youth,{video:'media/youth.mp4',poster:'images/youth-smile.jpg',role:'이나현 100% · 기획, AI 인물 이미지 생성, 셀피 시점 연출, 영상 제작 및 편집',goal:'커피 향을 좋아하지만 커피를 마시지 못하는 사람. 서로 맞지 않는 취향과 서툰 모습까지 나답다고 느끼는 순간을 셀피로 담았습니다.'});
 youth.certificate.src='images/award.png';
 Object.assign(works.find(w=>w.id==='potting-soil'),{video:'media/soil.mp4',poster:'images/soil.jpg',role:'이나현 100% · 광고 기획, AI 이미지 생성, 패키지 보정, 영상화, 편집 및 광고 집행',goal:'구두와 유리잔에서 자라는 식물로 시선을 끈 뒤 모종삽에 담긴 흙을 가까이 보여줘, 어디에 심었는지보다 어떤 흙을 썼는지 궁금하게 만들었습니다.',outcome:'2026.09.21~10.10 인스타그램 유료 캠페인 4건 합산 · 집행액 199,607원 · 노출 22,451회',results:[{n:'20,250',label:'조회수'},{n:'1,332',label:'링크 클릭'},{n:'5.93%',label:'링크 클릭률'}]});
 
@@ -774,17 +815,46 @@ function briefMarkup(w) {
 function renderWorks() {
   const labels = { onetake: 'Blender 3D 프리비즈 · 카메라·안무 제어', 'out-of-frame': '캐릭터의 태도와 분위기를 담은 AI 트레일러', 'interview-workflow': '음성 전사 · 편집 자동화', 'production-board': '생성 · 승인 · 재생성', 'expression-lab': '표정 · 감정 표현', 'identity-lab': '얼굴 일관성 · 모델 비교', 'lg-youth': '나다움을 셀피 시점으로 풀어낸 AI 숏폼', 'pure-solution': '식집사의 일상에 제품을 담은 AI 캐러셀', 'potting-soil': '공간별 식물 연출로 제품을 소개하는 AI 숏폼', 'bug-all-kill': '젤리 캐릭터로 제품의 효과를 보여주는 AI 광고' };
   const block = w => `<article class="project-card">
-    <button class="ak-card-hit project-hit" type="button" data-ak-work="${w.id}" aria-label="${esc(w.title)} 자세히 보기">
-      <div class="project-media${w.previewImages?.length > 1 ? ' project-media--pair' : ''}">${cardMedia(w)}${w.id === 'lg-youth' ? '<span class="project-badge">🏅 Google·LG U+ 유쓰 AI 쇼츠 페스티벌 · 우수상</span>' : ''}<span class="project-open" aria-hidden="true">${w.video ? '▶' : '↗'}</span></div>
+    <button class="ak-card-hit project-hit" type="button" data-ak-work="${w.id}" aria-haspopup="dialog" aria-label="${esc(w.title)} 자세히 보기">
+      <div class="project-media${w.previewImages?.length > 1 ? ' project-media--pair' : ''}">
+        ${cardMedia(w)}
+        ${w.id === 'lg-youth' ? '<span class="project-badge">유쓰 AI 쇼츠 페스티벌 · 우수상</span>' : ''}
+        ${w.slides || w.id==='mediheal' ? `<span class="project-format" aria-hidden="true">${w.slides ? '4장' : '▶　00:30'}</span>` : ''}
+      </div>
       <div class="project-copy"><div><h3>${esc(w.title)}</h3><p class="project-category">${esc(w.label||labels[w.id])}</p></div><span class="project-link">자세히 ↗</span></div>
     </button>${caseNotes[w.id] ? `<div class="project-context">${caseNotes[w.id].proof ? `<p class="project-proof">${esc(caseNotes[w.id].proof)}</p>` : ''}${caseNotes[w.id].applied ? `<p class="project-change"><b>적용</b>${esc(caseNotes[w.id].applied.label)}</p>` : ''}${caseNotes[w.id].before ? `<div class="project-change"><b>개선 전</b>${copyList(caseNotes[w.id].before)}</div><div class="project-change"><b>구현 후</b>${copyList(caseNotes[w.id].after)}</div>` : ''}</div>` : ''}</article>`;
   const render = (target, ids) => { $(target).innerHTML = ids.map(id => block(works.find(w => w.id === id))).join(''); };
-  render('#ak-grid',['mediheal','formats']);
-  render('#mh-campaign',['garden','pure-solution']);
-  render('#mh-motion',['onetake','out-of-frame']);
-  render('#ak-vertical', ['growing','howto','potting-soil','lg-youth']);
+  render('#ak-grid', ['mediheal','pure-solution']);
+  render('#ak-vertical', [
+    'lg-youth','potting-soil','bug-all-kill','garden',
+    'bubble-tree','k-cote','growing','bubble-mix'
+  ]);
   render('#ak-workflows', ['interview-workflow', 'production-board']);
   render('#ak-research', ['expression-lab', 'identity-lab']);
+}
+
+function setupFeaturedTrack() {
+  const track = $('#ak-grid');
+  const controls = $('.featured-controls');
+  const [prev, next] = controls.querySelectorAll('button');
+  const sync = () => {
+    const second = track.scrollLeft > track.clientWidth / 2;
+    prev.disabled = !second;
+    next.disabled = second;
+    $('span', controls).textContent = second ? '02 / 02' : '01 / 02';
+  };
+  const move = end => track.scrollTo({ left:end ? track.scrollWidth : 0, behavior:reduceMotion ? 'instant' : 'smooth' });
+  prev.addEventListener('click', () => move(false));
+  next.addEventListener('click', () => move(true));
+  track.addEventListener('scroll', sync, {passive:true});
+  track.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const end = e.key === 'ArrowRight';
+    track.querySelectorAll('button')[Number(end)].focus({preventScroll:true});
+    move(end);
+  });
+  new ResizeObserver(sync).observe(track);
 }
 
 function watchCardVideos() {
@@ -810,6 +880,10 @@ const sizes = [
 ];
 const gardenCaptions=['정원 입구 · PC','세 송이 선택','완성된 꽃다발','운세 카드 앞면'];
 function featurePlayer(w){
+ if(w.instagram) return `<div class="reel-post">
+    <a href="${w.instagram}" target="_blank" rel="noopener noreferrer">인스타그램에서 릴스 보기 ↗</a>
+    <iframe src="${w.instagram}embed/" title="닥터조 버블 믹스 레시피 릴스" allowfullscreen allow="autoplay; fullscreen; picture-in-picture"></iframe>
+  </div>`;
  if(w.id==='garden') return '<div class="garden-frames">'+gardenCaptions.map((c,i)=>`<figure><a href="images/garden-${i}.jpg" target="_blank" rel="noopener" aria-label="${c} 크게 보기"><img src="images/garden-${i}.jpg" alt="닥터조의 이상한 행운 정원 · ${c}"></a><figcaption>${c} ↗</figcaption></figure>`).join('')+'</div>';
  if(w.id==='formats') return `<div class="ratio-panel"><div class="ratio-pick" role="group" aria-label="화면 비율 선택">${sizes.map(([key,title,ratio],idx)=>`<button type="button" aria-pressed="${idx===0}" data-ratio="${idx}">${title} <span>${ratio}</span></button>`).join('')}</div><div class="ratio-stage"><video src="media/dooh.mp4" poster="images/dooh.jpg" controls loop muted playsinline aria-label="옥외 전광판 시안"></video></div><p class="ratio-caption" aria-live="polite">${sizes[0][3]}</p></div>`;
  const mode=w.layout==='wide'?'wide':'tall';
@@ -847,9 +921,8 @@ function sheetMedia(w) {
     return `<div class="ak-sm ak-sm--wide"><video src="${w.video}" poster="${w.poster}" controls loop playsinline></video></div>`;
   }
   if (w.layout === 'pano') {
-    return `
-      <div class="ak-sm ak-sm--pano"><video src="${w.video}" poster="${w.poster}" controls muted loop playsinline></video></div>
-      <div class="ak-slides" aria-label="캐러셀 4장">${w.slides.map((s, i) => `<figure><a href="${s}" target="_blank" rel="noopener" aria-label="캐러셀 ${i + 1}장 크게 보기"><img src="${s}" alt="캐러셀 ${i + 1}장" loading="lazy"></a><figcaption>${i + 1} / ${w.slides.length} · 눌러서 크게 보기 ↗</figcaption></figure>`).join('')}</div>`;
+    return `${pureGallery({carousel:w.slides})}
+      <div class="ak-sm ak-sm--pano"><video aria-label="퓨어솔루션 전체 파노라마" src="${w.video}" poster="${w.poster}" controls muted loop playsinline></video></div>`;
   }
   return `<div class="ak-sm ak-sm--tall"><video src="${w.video}" poster="${w.poster}" controls playsinline></video></div>`;
 }
@@ -884,7 +957,7 @@ function featuredSummary(w) {
   const cert = w.certificate ? `<figure class="case-certificate"><a href="${esc(w.certificate.src)}" target="_blank" rel="noopener" aria-label="이나현 우수상 상장 크게 보기"><img src="${esc(w.certificate.src)}" alt="이나현 · Google·LG U+ 유쓰 AI 쇼츠 페스티벌 우수상 상장" loading="lazy"></a><figcaption>${esc(w.certificate.caption)}<br>상장 크게 보기 ↗</figcaption></figure>` : '';
   return `<h3>제작 목적</h3>${copyList(w.goal)}
     ${d.length ? `<section class="case-decisions"><h3>핵심 연출 판단</h3><ul>${d.map(t => { const [k, ...v] = t.split(' · '); return `<li><b>${esc(k)}</b>${copyList(v.join(' · '))}</li>`; }).join('')}</ul></section>` : ''}
-    <h3>담당 역할</h3>${copyList(w.role)}
+    ${w.role ? `<h3>담당 역할</h3>${copyList(w.role)}` : ''}
     <section class="case-evidence"><h3>결과와 근거</h3>${copyList(w.outcome)}${(ev.checks || []).map(t => copyList(t)).join('')}${stats}${w.metricNote ? `<p class="case-metric-note">${esc(w.metricNote)}</p>` : ''}${cert}${w.fix ? `<div class="case-research-link"><p class="case-research-title">AI 결과 수정</p><ol><li><b>문제</b>${copyList(w.fix.problem)}</li><li><b>수정</b>${copyList(w.fix.fix)}</li><li><b>결과</b>${copyList(w.fix.result)}</li></ol></div>` : ''}${ev.research ? `<div class="case-research-link"><p class="case-research-title">캐릭터 연구 적용</p><ol>${ev.research.map(r => `<li><b>${esc(r.label)}</b>${copyList(r.text)}</li>`).join('')}</ol></div>` : ''}</section>
     ${limits[w.id] ? `<section class="case-limits"><h3>남은 한계</h3>${copyList(limits[w.id])}</section>` : ''}`;
 }
@@ -935,11 +1008,12 @@ function openSheet(id) {
   }));
   sheet.classList.add('is-open');
   sheet.setAttribute('aria-hidden', 'false');
+  if (w.slides) wirePureGallery(panel);
   document.body.classList.add('no-scroll');
   document.querySelectorAll('body > header, body > nav, body > main, body > footer').forEach(el => { el.inert = true; });
   panel.scrollTop = 0;
   $('.case-close',panel).focus({preventScroll:true});
-  if(w.video && !reduceMotion) startPlayer(panel.querySelector('#case-result video'));
+  if(w.video && !w.slides && !reduceMotion) startPlayer(panel.querySelector('#case-result video'));
 }
 
 function closeSheet() {
@@ -961,6 +1035,15 @@ function selectCaseTab(key, focus = false) {
   });
   panel.querySelectorAll('[role="tabpanel"]').forEach(p => p.hidden = p.id !== `case-${key}`);
   panel.querySelectorAll('video').forEach(v => v.pause());
+  const embedded = panel.querySelector('.reel-post iframe');
+  if (embedded) {
+    if (key === 'process' && embedded.hasAttribute('src')) {
+      embedded.dataset.src = embedded.src;
+      embedded.removeAttribute('src');
+    } else if (key === 'result' && !embedded.hasAttribute('src')) {
+      embedded.src = embedded.dataset.src;
+    }
+  }
   panel.querySelector('.case-content').scrollTop = 0;
 }
 panel.addEventListener('click', e => {
@@ -1058,6 +1141,7 @@ window.addEventListener('popstate', () => window.akNavigate(location.hash.slice(
 window.addEventListener('hashchange', () => window.akNavigate(location.hash.slice(1), false));
 
 renderWorks();
+setupFeaturedTrack();
 watchCardVideos();
 const sectionObserver = new IntersectionObserver(entries => {
   const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];

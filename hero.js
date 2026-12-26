@@ -1,17 +1,20 @@
 window.PORTFOLIO_HERO={projectId:900};
-window.initPortfolioHero=({root,openShowreel})=>{
+window.initPortfolioHero=({root,project,openShowreel})=>{
   const intro=document.querySelector('#about');
   root.className='showreel-banner';
-  root.innerHTML='<video class="showreel-background" src="media/hero.mp4" poster="images/hero.jpg" loop muted playsinline preload="metadata" aria-label="메디힐 더마 패드 공모전 주요 장면 무음 미리보기"></video>';
+  root.innerHTML=`<video id="hero-video" class="showreel-background" poster="${project.poster}" loop muted playsinline preload="none" aria-label="이나현 브랜드 영상 쇼릴, 19초 무음">
+    <source media="(max-width: 760px)" src="${project.mobileSrc}" type="video/mp4">
+    <source src="${project.videoSrc}" type="video/mp4">
+  </video>`;
   root.append(intro);
   root.querySelector('.reel-open').addEventListener('click',openShowreel);
   const video=root.querySelector('video'), toggle=root.querySelector('.film-toggle');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   video.muted=true;video.defaultMuted=true;
-  let enabled=!motion.matches,visible=false;
+  let enabled=!motion.matches && !navigator.connection?.saveData,visible=false;
   const reflect=()=>{
     const playing=!video.paused;
-    toggle.setAttribute('aria-label',playing?'미리보기 일시정지':'미리보기 재생');
+    toggle.setAttribute('aria-label',playing?'쇼릴 일시정지':'쇼릴 재생');
     toggle.classList.toggle('playing',playing);
   };
   function sync(){

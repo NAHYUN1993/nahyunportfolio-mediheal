@@ -1,32 +1,57 @@
-/* 기존 포트폴리오의 색과 화면 구성을 유지한 메디힐 영상 컨트롤 */
+/* 쇼릴 */
 .blue-portfolio #hero.showreel-banner {background:#0a8fd2;}
-.blue-portfolio .showreel-background{max-height:calc(94svh - 64px);object-fit:cover;object-position:50% 40%;max-width:min(1472px,174svh)}
+.blue-portfolio .showreel-background{max-height:none;object-fit:contain;max-width:min(1472px,calc((94svh - 64px) * 16 / 9))}
 .blue-portfolio .creator-intro {background:linear-gradient(180deg,rgba(10,143,210,0),rgba(6,100,155,.86) 53%,#097ab5 83%,#0a8fd2 100%);color:#fff;}
 .intro-copy .intro-name-en,.intro-copy h1{color:#fff}
 .intro-copy .intro-role{color:#eaf6ad;font-weight:700;font-size:16px}
+.intro-copy .intro-term{white-space:nowrap}
 .film-actions {display:flex;align-items:center;gap:10px;flex:none}
 .film-actions button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;margin:0;border-radius:40px;white-space:nowrap;cursor:pointer;font-size:14px;font-weight:650;line-height:1.2;transition:background .2s,color .2s}
 .film-toggle{padding:0;width:46px;color:#fff;border:1px solid #fff9;background:#00375329}
 .film-toggle span{border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent currentColor;margin-left:3px;width:0;height:0}
 .film-toggle.playing span{border-color:currentColor;border-width:0 3px 0 3px;margin:0;width:10px;height:13px}
-.film-main{background:#eaf6ad;color:#001e32;padding:12px 20px}
-.film-main span{font-size:11px}
-.film-main small{font-size:12px;font-weight:500;letter-spacing:.02em}
+.film-actions .reel-open{background:#eaf6ad;color:#001e32}
+#modal.is-reel.is-open{display:grid;place-items:center;background:#001e32ed;padding:16px}
+#modal.is-reel .modal-inner{width:min(100%,1380px,calc((100dvh - 104px) * 16 / 9));max-width:none;background:transparent;border:0;padding:0;color:white}
+#modal.is-reel .modal-head{display:flex;align-items:center;min-height:48px;margin-bottom:8px}
+#modal.is-reel .modal-head h3{font-size:clamp(14px,2vw,22px);letter-spacing:0;color:inherit}
+#modal.is-reel .modal-close{top:6px;right:0;color:white;background:transparent;border-color:#fff9}
+#modal.is-reel .modal-media{margin:0}
 .film-actions button:hover{background:white;color:#001e32}
 .film-actions button:focus-visible{outline:3px solid white;outline-offset:3px}
 .blue-portfolio .site-header{box-shadow:none}
 .blue-portfolio #portfolio-nav a{font-weight:500}
 .blue-portfolio #portfolio-nav a.is-active{font-weight:700}
-.blue-portfolio #selected > :is(#mh-campaign,#shortform,#mh-motion){margin-top:48px}
+/* 대표 작업 */
+.featured-controls{display:none}
+.blue-portfolio #shortform{margin-top:42px}
+#ak-vertical{row-gap:40px}
+#ak-vertical .project-hit{display:flex;flex-direction:column;height:100%}
+#ak-vertical .project-copy{flex:1;width:100%;display:flex;flex-direction:column;gap:8px;align-items:flex-start;justify-content:space-between}
+#ak-vertical .project-copy h3{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;font-size:clamp(17px,1.6vw,22px)}
+#ak-vertical .project-link{margin-top:0}
+#ak-vertical .project-badge{left:10px;top:10px;max-width:calc(100% - 20px);font-size:clamp(10px,.85vw,12px);line-height:1.4;font-weight:650;color:#001e32;background:#eaf6ad;word-break:keep-all;text-align:center}
 .blue-portfolio .project-link {font-size:13px}
 .blue-portfolio .project-category {font-size:14px;word-break:keep-all;line-height:1.6}
 .blue-portfolio .project-copy h3 {letter-spacing:-.035em}
 .blue-portfolio .project-media{border-radius:7px}
-.blue-portfolio .project-hit[data-ak-work="garden"] img{object-position:50% 38%}
+.blue-portfolio .project-hit[data-ak-work="garden"] img{object-position:50% 21%}
 .blue-portfolio .project-hit[data-ak-work="pure-solution"] video{object-position:50% 46%}
 .blue-portfolio .project-hit:focus-visible {outline:2px solid var(--ink);outline-offset:5px}
-.blue-portfolio .project-hit[data-ak-work="mediheal"] .project-media::after,.blue-portfolio .project-hit[data-ak-work="formats"] .project-media::after{content:'▶   00:30';position:absolute;bottom:14px;right:14px;color:#fff;background:#001e32c4;border-radius:30px;padding:7px 12px;font-size:12px;font-variant-numeric:tabular-nums;white-space:pre}
-.blue-portfolio .project-hit[data-ak-work="formats"] .project-media::after{content:'▶   00:06 × 3'}
+.blue-portfolio #selected .project-format{position:absolute;display:grid;place-items:center;bottom:12px;right:12px;min-width:32px;height:32px;padding:0 10px;color:white;background:#001e32c4;border-radius:24px;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.blue-portfolio #selected .project-hit:hover .project-format{background:#eaf6ad;color:#001e32}
+.blue-portfolio #selected [data-ak-work="pure-solution"] .project-format{display:flex;gap:8px;align-items:center}
+.blue-portfolio #selected [data-ak-work="pure-solution"] .project-format::before{content:"";width:11px;height:11px;box-shadow:2px 2px 0 -1px #001e32,3px 3px 0 currentColor;background:currentColor;border-radius:2px}
+.pure-gallery{padding:0;margin:0 auto 24px;max-width:min(100%,40dvh,416px)}
+.pure-gallery .pure-gallery-track{gap:0;padding:0;scrollbar-width:none}
+.pure-gallery .pure-gallery-track::after{display:none}
+.pure-gallery-track a{flex:0 0 100%;min-width:0;scroll-snap-align:start;cursor:zoom-in}
+.pure-gallery-track a:focus-visible{outline-offset:-3px}
+.pure-gallery .pure-gallery-track img{display:block;width:100%;height:auto;scroll-snap-align:none}
+.case-reader .pure-gallery-controls button:not(:disabled):hover{background:#00659d;color:white}
+.reel-post{width:min(100%,340px);margin:0 auto;text-align:center;container-type:inline-size}
+.reel-post a{display:inline-block;margin-bottom:12px;padding:9px 14px;border-radius:30px;background:#00659d;color:white;font-size:14px;font-weight:600}
+.reel-post iframe{width:100%;height:660px;height:calc(125cqw + 210px);border:none;border-radius:6px}
 .blue-portfolio .case-heading h2{word-break:keep-all}
 .blue-portfolio .case-reader .case-content{color:#004e7c}
 .blue-portfolio .case-reader .case-result-media video{background:#001e32}
@@ -58,8 +83,7 @@
   .film-actions{gap:7px}
   .film-actions button{min-height:42px;font-size:13px}
   .film-toggle{width:42px}
-  .film-main,.reel-open{padding-inline:13px}
-  .film-main small{display:none}
+  .reel-open{padding-inline:13px}
   .blue-portfolio .intro-detail.copy-list{font-size:13px}
   .blue-portfolio .intro-copy h1{font-size:38px}
 }
@@ -68,17 +92,27 @@
  .blue-portfolio #portfolio-nav{width:100%;overflow:visible}
  .blue-portfolio #portfolio-nav a,.blue-portfolio #portfolio-nav a.is-active{padding:0;min-width:0;white-space:nowrap;font-size:clamp(10px,3.05vw,13px)}
  .blue-portfolio .site-header{padding-inline:clamp(12px,4vw,24px)}
- .blue-portfolio .showreel-background{max-height:none;width:100%;aspect-ratio:16/9;object-fit:contain}
+ .blue-portfolio .showreel-background{width:100%;max-width:none}
  .blue-portfolio .creator-intro{background:linear-gradient(180deg,rgba(10,143,210,0),#0877b2 20%,#0877b2 78%,#0a8fd2 100%);padding-top:42px;margin-top:-42px}
  .film-actions{margin-top:19px;gap:6px}
  .film-actions button{min-height:40px;font-size:13px;gap:7px}
  .film-actions .film-toggle{width:40px;flex-shrink:0}
- .film-main,.film-actions .reel-open{padding:10px 14px}
- .film-main small{font-size:11px}
+ .film-actions .reel-open{padding:10px 14px}
  .intro-copy .intro-role{font-size:14px}
  .blue-portfolio .intro-detail.copy-list{font-size:13.5px}
- .blue-portfolio #selected > :is(#mh-campaign,#shortform,#mh-motion){margin-top:30px}
+ .blue-portfolio #shortform{margin-top:30px}
+ .blue-portfolio #featured .featured-head{align-items:center;gap:8px}
+ .blue-portfolio #ak-grid{display:flex;flex-direction:row;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+ #ak-grid .project-card{flex:0 0 100%;scroll-snap-align:start}
+ .blue-portfolio #ak-grid .project-hit:focus-visible{outline-offset:-2px}
+ .featured-controls{display:flex;align-items:center;gap:6px;font-size:12px;font-variant-numeric:tabular-nums}
+ .featured-controls button{height:40px;width:40px;font-size:21px;border:1px solid var(--line);border-radius:50%}
+ .featured-controls button:disabled{opacity:.4}
+ #ak-vertical{row-gap:28px}
+ #ak-vertical .project-badge{left:6px;top:6px;max-width:calc(100% - 12px);padding:4px 7px;font-size:10px}
+ .blue-portfolio #selected .project-format{right:8px;bottom:8px;min-width:28px;height:28px;font-size:11px}
  .blue-portfolio .project-category,.blue-portfolio .project-link {font-size:12px}
+ .blue-portfolio .intro-detail li,.blue-portfolio .project-category{text-wrap:balance}
  .time-pick{grid-template-columns:repeat(3,minmax(0,1fr))}
  .ratio-pick button,.time-pick button{font-size:13px}
  .blue-portfolio .case-reader .case-content{scrollbar-gutter:auto}
@@ -86,4 +120,4 @@
  .blue-portfolio .case-close{flex-shrink:0}
  .blue-portfolio #featured .featured-head h2,.blue-portfolio .sec-head h2{font-size:30px}
 }
-@media(max-width:389px){.film-main small{display:none}.film-actions button:not(.film-toggle){padding-inline:11px}.blue-portfolio .creator-intro-inner{padding-inline:16px}}
+@media(max-width:389px){.blue-portfolio .creator-intro-inner{padding-inline:16px}}
