@@ -5,6 +5,11 @@
 
 /* ── Project Data ── */
 const projects = [
+  ...liveFilms.map(film => ({
+    id: film.archiveId, caseId: film.id, title: film.title, type: 'video',
+    category: 'liveaction', categoryLabel: film.category, orientation: 'vertical',
+    desc: film.label, thumbnail: film.poster, videoSrc: film.video
+  })),
   {id:310, caseId:'howto', title:'블루밍버블 사용법', categoryLabel:'실사 촬영', orientation:'vertical',
     desc:'정제 한 알을 두 병에 나눠 희석하는 과정', thumbnail:'images/howto.jpg', videoSrc:'media/howto.mp4'},
   {id:311, caseId:'onetake', title:'프리비즈 기반 AI 퍼포먼스', categoryLabel:'AI 퍼포먼스', orientation:'horizontal',
@@ -370,7 +375,7 @@ const projects = [
     scenes: [],
     brief: "외부 섭외의 한계 보완을 위한 제작자 직접 참여형 농사 리얼리티 포맷 기획\n날것의 스토리텔링·세대 간 유쾌한 티키타카로 제품의 실제 효능 전달 및 오락성·신뢰도 극대화\n단일 영상 최고 조회수 40만 회 달성·돌파\n채널 기여도와 혁신·성과를 인정받아 전사 ‘도전왕’ 부문 1위 수상",
     process: [
-      { title: '01 오리지널 IP 기획', desc: "기존 외부 인력 섭외 방식의 제품 실증 영상은 스케줄링의 한계와 작위적인 연출로 인해 시청자의 지속적인 공감대 형성과 채널 충성도 제고에 한계 발생\n프로 농사꾼 아빠와 함께 직접 농사를 짓는 '리얼리티 다큐·예능 포맷'으로 전환" },
+      { title: '01 오리지널 IP 기획', desc: "기존 외부 인력 섭외 방식의 제품 실증 영상은 스케줄링의 한계와 작위적인 연출로 인해 시청자의 지속적인 공감대 형성과 채널 충성도 제고에 한계 발생\n프로 농사꾼 아빠와 함께 직접 농사를 짓는 '리얼리티 예능 포맷'으로 전환" },
       { title: '02 세대 간 티키타카 서사 설계', desc: "새로운 방식을 추구하는 비료 회사 직원 딸과 전통만을 고집하는 아빠의 유쾌한 충돌을 핵심 서사로 활용\n시청자의 심리적 진입 장벽 완화" },
       { title: "03 채널 성장과 시청자 반응", desc: "제품 홍보와 함께 시청자와의 강한 정서적 유대감을 형성\n브랜드 유튜브 채널의 구독자 급증과 고관여 시청자의 자발적인 자사 제품 문의로 이어지도록 유도" }
     ]
@@ -400,30 +405,6 @@ const projects = [
     process: []
   },
   {
-    id: 202,
-    type: 'video',
-    category: 'liveaction',
-    categoryLabel: '오리지널 영상 - 실사',
-    title: 'HOW TO 뿌리영양제',
-    desc: "제품의 올바른 사용법을 직관적인 촬영 앵글로 전달한 사용 가이드 영상",
-    thumbnail: 'https://nahyun1993.github.io/portfolio3/images/Thumbnails/뿌리영양제.png',
-    badge: 'company',
-    badgeLabel: '가이드',
-    tools: ['SONY A7M4', 'Premiere Pro'],
-    driveId: '1i6yHs4zkGyhTsg-LQYjTQzSs2kai3eYU',
-    orientation: 'vertical',
-    scenes: [
-      'https://nahyun1993.github.io/portfolio3/images/주요장면/뿌리영양제/시퀀스 01.00_03_30_22.스틸 033.png',
-      'https://nahyun1993.github.io/portfolio3/images/주요장면/뿌리영양제/시퀀스 01.00_03_33_08.스틸 034.png',
-      'https://nahyun1993.github.io/portfolio3/images/주요장면/뿌리영양제/시퀀스 01.00_03_34_07.스틸 035.png',
-      'https://nahyun1993.github.io/portfolio3/images/주요장면/뿌리영양제/시퀀스 01.00_03_36_05.스틸 036.png',
-      'https://nahyun1993.github.io/portfolio3/images/주요장면/뿌리영양제/시퀀스 01.00_03_37_22.스틸 037.png',
-      'https://nahyun1993.github.io/portfolio3/images/주요장면/뿌리영양제/시퀀스 01.00_03_44_11.스틸 038.png'
-    ],
-    brief: "제품의 올바른 사용법을 직관적인 촬영 앵글로 전달한 사용 가이드 영상",
-    process: []
-  },
-  {
     id: 203,
     type: 'video',
     category: 'liveaction',
@@ -445,57 +426,6 @@ const projects = [
       'https://nahyun1993.github.io/portfolio3/images/주요장면/다이소/시퀀스 01.00_01_55_18.스틸 032.png'
     ],
     brief: "제품 홍보와 함께 SNS 트렌드를 파악하고 타사 아이템과의 시너지를 연구해 제작한 콘텐츠",
-    process: []
-  },
-  {
-    id: 204,
-    type: 'video',
-    category: 'liveaction',
-    categoryLabel: '오리지널 영상 - 실사',
-    title: '식물살리기 60일 프로젝트',
-    desc: "제품 투여 후 식물이 회복되는 60일간의 과정을 기록한 리얼리티 다큐멘터리",
-    thumbnail: 'https://nahyun1993.github.io/portfolio3/images/Thumbnails/식물살리기.png',
-    badge: 'company',
-    badgeLabel: '다큐멘터리',
-    tools: ['SONY A7M4', 'Premiere Pro'],
-    driveId: '1jxEVFvKeHQE2-xII4eEH3Btz4DzFAcWy',
-    orientation: 'vertical',
-    scenes: [
-      'https://nahyun1993.github.io/portfolio3/images/주요장면/식물살리기/시퀀스 01.00_00_38_08.스틸 019.png',
-      'https://nahyun1993.github.io/portfolio3/images/주요장면/식물살리기/시퀀스 01.00_00_41_03.스틸 020.png',
-      'https://nahyun1993.github.io/portfolio3/images/주요장면/식물살리기/시퀀스 01.00_00_41_20.스틸 021.png',
-      'https://nahyun1993.github.io/portfolio3/images/주요장면/식물살리기/시퀀스 01.00_00_50_20.스틸 022.png',
-      'https://nahyun1993.github.io/portfolio3/images/주요장면/식물살리기/시퀀스 01.00_00_57_19.스틸 024.png',
-      'https://nahyun1993.github.io/portfolio3/images/주요장면/식물살리기/시퀀스 01.00_01_07_20.스틸 026.png'
-    ],
-    brief: "죽어가는 식물에 자사 제품 투여 후 60일간 회복 과정의 파트별 기록\n사내 연구진(박사)의 식물학적 자문을 더해 과학적 근거·실제 기록으로 효능 검증",
-    process: [
-      { title: '사내 전문가 자문 (R&D Collaboration)', desc: "시각적 관찰을 넘어 박사 연구진과 소통하며 생장 상태 진단\n텍스트·내러티브의 전문성 강화" },
-      { title: '비주얼 스토리텔링 및 교차 편집', desc: "60일간의 전후(Before & After) 장면 교차 편집\n극적 전후 대비를 통한 시각적 카타르시스 연출" }
-    ]
-  },
-  {
-    id: 205,
-    type: 'video',
-    category: 'liveaction',
-    categoryLabel: '오리지널 영상 - 실사',
-    title: '식물편집샵 대표 인터뷰',
-    desc: "업계 전문가의 인사이트를 바탕으로 브랜드의 권위와 전문성을 전달한 인터뷰 영상",
-    thumbnail: 'https://nahyun1993.github.io/portfolio3/images/Thumbnails/유니크플랜트.png',
-    badge: 'company',
-    badgeLabel: '인터뷰',
-    tools: ['SONY A7M4', 'Premiere Pro'],
-    driveId: '1W2uaNmzFF5gXUSpl_kz1W-K6zqlxhVCZ',
-    orientation: 'vertical',
-    scenes: [
-      'https://nahyun1993.github.io/portfolio3/images/주요장면/유니크플랜트/시퀀스 01.00_00_00_00.스틸 005.png',
-      'https://nahyun1993.github.io/portfolio3/images/주요장면/유니크플랜트/시퀀스 01.00_00_02_05.스틸 006.png',
-      'https://nahyun1993.github.io/portfolio3/images/주요장면/유니크플랜트/시퀀스 01.00_00_06_23.스틸 007.png',
-      'https://nahyun1993.github.io/portfolio3/images/주요장면/유니크플랜트/시퀀스 01.00_00_11_11.스틸 008.png',
-      'https://nahyun1993.github.io/portfolio3/images/주요장면/유니크플랜트/시퀀스 01.00_00_15_08.스틸 009.png',
-      'https://nahyun1993.github.io/portfolio3/images/주요장면/유니크플랜트/시퀀스 01.00_00_17_21.스틸 010.png'
-    ],
-    brief: "업계 전문가 인터뷰를 통해 브랜드 가치와 제품 안정성 및 효용성을 교차 증명한 영상",
     process: []
   },
   {
@@ -853,7 +783,7 @@ const ANCHOR_ALIAS = {
 /* 드라이브·유튜브로만 연결된 작품의 카드 미리보기(6초, 무음). 상세 재생은 원래 링크 그대로 */
 const PREVIEW = {
   3: 'p3', 4: 'p4', 6: 'p6', 103: 'p103',
-  201: 'p201', 202: 'p202', 204: 'p204', 205: 'p205', 206: 'p206'
+  201: 'p201', 206: 'p206'
 };
 /* 수상작은 썸네일 위에 수상 배지를 띄워 다른 카드와 구분한다 */
 const AWARDS = { 301: 'LG유플러스 유쓰 AI 쇼츠 페스티벌 우수상', 207: '사내 도전왕 1위' };
@@ -862,13 +792,13 @@ const previewOf = p => p.videoSrc || (PREVIEW[p.id] ? `https://nahyun1993.github
 /* 대표 작업(aekyung.js)에 이미 나온 작품은 전체 작업 목록에서 뺀다 */
 const ARCHIVE_EXCLUDE = [301, 304, 308, 309, 206];
 
-// 실사 작업은 데이터와 원본을 보존하고 화면 목록에서만 숨긴다.
-const isVisibleProject = p => p && p.category !== 'liveaction';
+// 공개용 실사 영상만 노출하고 기존 미선정 작업은 그대로 둔다.
+const isVisibleProject = p => p && (p.category !== 'liveaction' || !!p.caseId);
 
 const FEATURED_IDS = [301, 207, 305];
 
 /* 전체 보기 순서 */
-const WORK_ORDER = [7, 310, 311, 312,
+const WORK_ORDER = [7, 204, 205, 202, 313, 310, 311, 312,
   301,  // LG유플러스 유쓰 우수상
   3,    // ComfyUI 제품 합성·다각도 생성
   304,  // 버그올킬
@@ -878,7 +808,7 @@ const WORK_ORDER = [7, 310, 311, 312,
   308, 306, 305, // 분갈이흙과 넌마늘난양파 자리 교환
   207, 307,  // 가로 영상 첫 번째: 비료 회사 직원의 농사짓기
 
-  4, 6, 103, 201, 202, 203, 204, 205, 206
+  4, 6, 103, 201, 203, 206
 ];
 
 function orderedProjects(order) {
@@ -893,6 +823,7 @@ function orderedProjects(order) {
 const WORK_FILTERS = [
   { key: 'ad',       label: '제품 광고' },
   { key: 'guide',    label: '가이드·리뷰' },
+  { key: 'stories',  label: '인터뷰' },
   { key: 'contest',  label: '공모전' },
   { key: 'film',     label: '단편·트레일러' }
 ];
@@ -901,9 +832,9 @@ const WORK_FILTERS = [
 const WORK_KIND = {
   310: 'guide', 311: 'film', 312: 'film',
   304: 'ad', 308: 'ad', 305: 'ad', 306: 'ad', 307: 'ad', 302: 'ad', 303: 'ad', 3: 'ad',
-  202: 'guide', 203: 'guide', 206: 'guide',
-  201: 'ad', 204: 'ad',
-  207: 'branded', 205: 'branded',
+  313: 'guide', 203: 'guide', 206: 'guide',
+  201: 'ad', 202: 'ad', 204: 'stories', 205: 'stories',
+  207: 'branded',
   4: 'contest', 7: 'contest', 301: 'contest',
   6: 'film', 103: 'film'
 };
@@ -1112,7 +1043,7 @@ function workCards() {
   const button = (target, text, accessible, disabled = false, active = false) => `<button type="button" data-video-group="${workFilter}" data-video-page="${target}" aria-label="${label} ${accessible}" ${disabled ? 'disabled' : ''} ${active ? 'aria-current="page"' : ''}>${text}</button>`;
   return `<section class="video-page-group" data-video-group="${workFilter}" aria-label="${label}">
     <div class="archive-format-row is-${current.format}"${current.format === 'mixed' ? ` style="--mixed-columns:${current.items.map(item => `minmax(0, ${item.orientation === 'vertical' ? 9 / 16 : 16 / 9}fr)`).join(' ')}"` : ''}>${videoCards(current.items)}</div>
-    <nav class="video-pagination" aria-label="${label} 페이지">
+    <nav class="video-pagination" aria-label="${label} 페이지"${pages.length === 1 ? ' hidden' : ''}>
       ${button(page - 1, '←', '이전 페이지', page === 1)}
       ${pages.map((_, i) => button(i + 1, i + 1, `${i + 1}페이지`, false, page === i + 1)).join('')}
       ${button(page + 1, '→', '다음 페이지', page === pages.length)}

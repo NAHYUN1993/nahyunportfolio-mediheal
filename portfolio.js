@@ -665,6 +665,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 
 /* 메디힐 전용 사례. 기본 사이트와 동일한 작품 상세 보기를 사용한다. */
 const additions = [
+  ...liveFilms,
   {
     id:'mediheal', layout:'wide', title:'메디힐 더마 패드 2.0', tags:['메디힐','공모전 출품작','AI 브랜드 영상'],
     label:'네모난 패드의 모양에서 출발한 30초 광고',
@@ -828,8 +829,11 @@ function renderWorks() {
   render('#ak-grid', ['mediheal','pure-solution']);
   render('#ak-vertical', [
     'lg-youth','potting-soil','bug-all-kill','garden',
-    'bubble-tree','k-cote','growing','bubble-mix'
+    'bubble-tree','k-cote','growing','bubble-mix',
+    ...liveFilms.map(film => film.id)
   ]);
+  const firstFilm = $('#ak-vertical [data-ak-work="' + liveFilms[0].id + '"]').closest('article');
+  firstFilm.insertAdjacentHTML('beforebegin','<h3 id="live-films">브랜드 실사 영상</h3>');
   render('#ak-workflows', ['interview-workflow', 'production-board']);
   render('#ak-research', ['expression-lab', 'identity-lab']);
 }
