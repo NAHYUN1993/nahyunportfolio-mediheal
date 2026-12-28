@@ -671,20 +671,19 @@ const additions = [
     label:'네모난 패드의 모양에서 출발한 30초 광고',
     meta:'개인 공모전 출품작 · 30초 · 1920 × 1080 · 24fps',
     video:'media/mediheal.mp4', poster:'images/mediheal-11s.jpg', preview:'media/hero.mp4',
-    goal:'작은 빈틈이 유난히 거슬렸던 경험을 떠올리게 해, 메디힐 패드가 왜 네모난지 직관적으로 전하고 싶었습니다.',
+    goal:'일상에서 흔히 겪는 작은 불편함을 통해 메디힐 패드가 왜 네모난지 직관적으로 전하고 싶었습니다.',
     decisionTitle:'연출 의도',
-    role:'이나현 100% · 기획, 연출, AI 이미지·영상 생성, 제품 합성, 자막 및 편집',
+    role:'기획, 연출, AI 이미지·영상 생성, 제품 합성, 자막 및 편집 (기여도 100%)',
     decisions:[
-      '왜 햄과 로봇청소기일까? · 햄만 보면 크기가 문제라고 생각하기 쉽습니다. 로봇청소기도 똑같이 모서리를 놓치면 ‘둘 다 둥글어서 그렇구나’ 하고 눈치채게 됩니다. 네모난 패드는 그때 처음 등장합니다.',
-      '그런데 얼굴도 둥글다 · 네모난 패드의 모서리가 볼에서 뜬다면 앞서 보여준 빈틈이 다시 생깁니다. 그래서 얇은 원단이 볼의 곡선을 따라 휘는 순간을 가장 가까이서 보여줬습니다.',
-      '미소가 대사가 되도록 · 마지막 미소가 ‘이제야 딱 맞네’라는 한마디로 읽히길 바랐습니다. 그래서 식빵 귀퉁이 하나도 그냥 넘기지 못할 만큼 까다로운 주인공을 만들었습니다.'
+      '딱 맞지 않을 때의 불편함 · 식빵에 둥근 햄을 올리면 귀퉁이가 남고, 둥근 로봇청소기는 방 모서리까지 닿지 않습니다. 이런 작은 빈틈이 신경 쓰였던 경험을 떠올리도록 두 장면을 이어 붙였습니다.',
+      '네모난 패드의 밀착력 · 네모난 패드를 볼에 붙이는 장면을 클로즈업해 얇은 원단이 볼의 곡선을 따라 모서리까지 밀착되는 모습을 보여줬습니다.',
+      '세 가지 사용법 · 붙이면 ‘팩토’, 두드리면 ‘흡토’, 닦으면 ‘닦토’.'
     ],
-    outcome:'패드의 형태와 세 가지 사용법을 한 인물의 이야기로 연결한 30초 영상입니다. 생성 과정에서 뭉개진 제품명과 로고는 실제 제품 이미지를 합성해 바로잡았습니다.',
-    flow:'모서리가 남는 일상 장면에서 출발해 네모난 패드가 볼에 닿는 순간으로 연결했습니다.',
-    steps:['인물의 성격을 보여주는 두 장면','제품 패키지와 패드의 형태','세 가지 동작에 맞춘 편집'],
-    process:['식빵은 주인공이 손에 든 채 정면에서, 로봇청소기는 위에서 보여줬습니다. 두 장면 모두 둥근 물건과 네모난 모서리 사이에 남는 공간이 한눈에 보이도록 구도를 맞췄습니다.',
-      '제품이 처음 등장할 때 민트색 용기에 시선이 모이도록 배경을 분홍색으로 정했습니다. 픽커가 들어 올린 패드의 모서리가 볼을 따라 휘어지는 모습을 가까이서 보여줬습니다. 왜곡된 패키지는 실제 제품 사진과 대조해 보정했습니다.',
-      '처음 보는 사람도 세 가지 사용법을 구분할 수 있도록 손동작에 맞춰 자막을 바꿨습니다. 붙이면 ‘팩토’, 두드리면 ‘흡토’, 닦으면 ‘닦토’만 남겨 손에서 시선이 멀어지지 않게 했습니다.'],
+    flow:'일상 속 불편함을 먼저 보여준 뒤, 네모난 패드가 피부에 밀착되는 모습과 세 가지 사용법을 차례로 담았습니다.',
+    steps:['문제 제기','제품 패키지와 패드의 형태','세 가지 사용법 시연'],
+    process:['햄이 덮지 못한 식빵 귀퉁이는 정면에서, 로봇청소기가 닿지 않는 방 모서리는 위에서 보여줬습니다. 두 장면 모두 빈틈이 한눈에 보이도록 구도를 잡았습니다.',
+      '분홍색 배경에 민트색 용기를 배치해 제품을 강조했습니다. 픽커로 패드를 들어 올려 네모난 모양을 보여준 뒤, 볼에 붙이는 장면으로 이어갔습니다. 왜곡된 패키지는 실제 제품 사진과 대조해 보정했습니다.',
+      '패드를 붙이고, 두드리고, 닦는 동작에 맞춰 ‘팩토’, ‘흡토’, ‘닦토’ 자막을 차례로 넣었습니다.'],
     processMedia:['00:02  둥근 햄과 식빵 귀퉁이','00:04  로봇청소기와 방 모서리','00:07  픽커에 들린 네모난 패드','00:16  턱선을 따라 움직이는 패드'].map((cap,i)=>({cap,src:'images/scene-'+i+'.jpg'})),
     toolRoles:[{tool:'Midjourney · Nano Banana',use:'인물과 공간 생성, 표정 조정'},{tool:'ComfyUI',use:'장면별 카메라 각도 조정'},{tool:'Kling',use:'인물의 표정과 패드의 움직임을 영상으로 제작'},{tool:'Premiere Pro',use:'장면 연결, 자막 타이밍 조정, 사운드 편집'}]
   },
@@ -962,7 +961,7 @@ function featuredSummary(w) {
   return `<h3>제작 목적</h3>${copyList(w.goal)}
     ${d.length ? `<section class="case-decisions"><h3>${esc(w.decisionTitle || '핵심 연출 판단')}</h3><ul>${d.map(t => { const [k, ...v] = t.split(' · '); return `<li><b>${esc(k)}</b>${copyList(v.join(' · '))}</li>`; }).join('')}</ul></section>` : ''}
     ${w.role ? `<h3>담당 역할</h3>${copyList(w.role)}` : ''}
-    <section class="case-evidence"><h3>결과와 근거</h3>${copyList(w.outcome)}${(ev.checks || []).map(t => copyList(t)).join('')}${stats}${w.metricNote ? `<p class="case-metric-note">${esc(w.metricNote)}</p>` : ''}${cert}${w.fix ? `<div class="case-research-link"><p class="case-research-title">AI 결과 수정</p><ol><li><b>문제</b>${copyList(w.fix.problem)}</li><li><b>수정</b>${copyList(w.fix.fix)}</li><li><b>결과</b>${copyList(w.fix.result)}</li></ol></div>` : ''}${ev.research ? `<div class="case-research-link"><p class="case-research-title">캐릭터 연구 적용</p><ol>${ev.research.map(r => `<li><b>${esc(r.label)}</b>${copyList(r.text)}</li>`).join('')}</ol></div>` : ''}</section>
+    ${w.outcome ? `<section class="case-evidence"><h3>결과와 근거</h3>${copyList(w.outcome)}${(ev.checks || []).map(t => copyList(t)).join('')}${stats}${w.metricNote ? `<p class="case-metric-note">${esc(w.metricNote)}</p>` : ''}${cert}${w.fix ? `<div class="case-research-link"><p class="case-research-title">AI 결과 수정</p><ol><li><b>문제</b>${copyList(w.fix.problem)}</li><li><b>수정</b>${copyList(w.fix.fix)}</li><li><b>결과</b>${copyList(w.fix.result)}</li></ol></div>` : ''}${ev.research ? `<div class="case-research-link"><p class="case-research-title">캐릭터 연구 적용</p><ol>${ev.research.map(r => `<li><b>${esc(r.label)}</b>${copyList(r.text)}</li>`).join('')}</ol></div>` : ''}</section>` : ''}
     ${limits[w.id] ? `<section class="case-limits"><h3>남은 한계</h3>${copyList(limits[w.id])}</section>` : ''}`;
 }
 
